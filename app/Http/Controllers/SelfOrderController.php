@@ -15,8 +15,14 @@ class SelfOrderController extends Controller
     public function index($table)
     {
         // In a real app, we might validate the table number or hash here.
-        // For now, we pass it directly to the view.
-        return view('self_order.landing', compact('table'));
+        // Mock Outlet Data
+        $outlet = [
+            'name' => 'Steakhouse Prime',
+            'address' => 'Jl. Senopati No. 45, Jakarta Selatan',
+            'logo' => 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?q=80&w=200&auto=format&fit=crop'
+        ];
+
+        return view('self_order.landing', compact('table', 'outlet'));
     }
 
     /**
